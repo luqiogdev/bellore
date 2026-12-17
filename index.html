@@ -33,9 +33,19 @@ async function getBelloreAI() {
   belloreAI = await pipeline(
     'text-generation',
     'onnx-community/Qwen2.5-0.5B-Instruct',
-    { dtype: 'q4' }
-  );
-
+{
+  dtype: 'q4',
+  device: 'wasm',
+  progress_callback: (progress) => {
+    if (progress.status) {
+      addMessage(
+        'BELLORE · DOWNLOAD',
+        'Etapa: ' + progress.status
+      );
+    }
+  }
+}
+);
   return belloreAI;
 }
 const $=s=>document.querySelector(s);const messages=$('#messages'),tasks=$('#tasks');let plans=0;
