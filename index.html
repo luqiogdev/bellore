@@ -19,21 +19,16 @@ Experimente: “Organize uma pesquisa sobre energia solar” ou “Planeje a cri
 <div class="footer">BELLORE 0.1 · Protótipo experimental · Seus dados desta demonstração ficam apenas nesta página.</div>
 </main>
 <script type="module">
-
 let belloreAI = null;
-
 async function getBelloreAI() {
   if (belloreAI) return belloreAI;
-
   const { pipeline } = await import(
     'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2'
   );
-
   addMessage(
     'BELLORE · SISTEMA',
     'Carregando o modelo de inteligência artificial...'
   );
-
   belloreAI = await pipeline(
     'text-generation',
     'onnx-community/Qwen2.5-0.5B-Instruct',
@@ -50,7 +45,6 @@ async function getBelloreAI() {
       }
     }
   );
-
   return belloreAI;
 }
 const $=s=>document.querySelector(s);const messages=$('#messages'),tasks=$('#tasks');let plans=0;
