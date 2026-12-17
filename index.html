@@ -1,103 +1,529 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d13"><title>BELLORE — Agente Adaptativo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d13">
+<title>BELLORE — Agente Adaptativo</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080d13;--panel:#101923;--panel2:#0c141d;--line:#203140;--cyan:#59d8ef;--text:#e9f2f7;--muted:#91a5b4;--green:#8ce6bd;--warn:#f4ca76}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123044 0%,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}.shell{max-width:1180px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 2px 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border:1px solid #39879a;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:0 0 25px #36c9e51c}.brand h1{font-size:20px;letter-spacing:.22em;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em}.status{border:1px solid #315344;color:var(--green);border-radius:99px;padding:6px 10px;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:18px;margin-top:20px}.panel{background:linear-gradient(180deg,#111d28f2,#0c141df2);border:1px solid var(--line);border-radius:18px;overflow:hidden}.panelhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panelhead h2{font-size:14px;margin:0;letter-spacing:.04em}.muted{color:var(--muted)}.chat{height:490px;display:flex;flex-direction:column}.messages{padding:18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:13px}.msg{max-width:88%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0b141d}.msg.user{align-self:flex-end;background:#102532;border-color:#285267}.msg .who{font-size:10px;letter-spacing:.12em;color:var(--cyan);margin-bottom:5px}.msg p{margin:0;white-space:pre-wrap}.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:9px}.composer input{min-width:0;flex:1;background:#080f16;border:1px solid #2b3d4c;border-radius:12px;padding:13px;color:var(--text);outline:none}.composer input:focus{border-color:var(--cyan)}button{border:1px solid #3c9aab;background:#123442;color:#eafaff;border-radius:12px;padding:10px 15px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.side{display:flex;flex-direction:column;gap:18px}.side .panel{padding-bottom:14px}.side .panelhead{margin-bottom:12px}.metric{padding:0 17px 10px}.metric strong{font-size:24px;color:var(--cyan);display:block}.metric span{font-size:12px;color:var(--muted)}.tasklist{padding:0 14px;display:flex;flex-direction:column;gap:9px}.task{border:1px solid var(--line);background:#0b141d;border-radius:12px;padding:11px 12px}.task b{display:block;font-size:13px}.task small{color:var(--muted)}.tag{font-size:10px;color:var(--warn);border:1px solid #64502c;padding:2px 7px;border-radius:99px;float:right}.actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 15px}.actions button{font-size:12px;padding:8px 10px;background:#101f2b;border-color:#2c5363}.notice{margin:16px 0 0;padding:12px 14px;border:1px solid #5c4a2b;background:#201b10;border-radius:12px;color:#e8d4a5;font-size:12px}.footer{text-align:center;color:#627887;font-size:11px;padding:22px}.empty{color:var(--muted);font-size:13px;padding:10px 2px}.clear{background:transparent;border-color:var(--line);font-size:11px;padding:6px 9px}@media(max-width:760px){.shell{padding:13px}.grid{grid-template-columns:1fr}.chat{height:58vh;min-height:400px}.top{padding-bottom:15px}.brand h1{font-size:18px}}
+:root {
+  --bg: #080d13;
+  --panel: #101923;
+  --panel2: #0c141d;
+  --line: #203140;
+  --text: #e8f0f7;
+  --muted: #8b9baa;
+  --accent: #55c8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.status {
+  color: #6ee7b7;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
+
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panel-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: bold;
+}
+
+#messages {
+  height: 360px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.msg {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg.user {
+  border-color: #286184;
+}
+
+.who {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.msg p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+form {
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+
+textarea {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  outline: none;
+  font: inherit;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+button {
+  background: #17364a;
+  color: white;
+  border: 1px solid #28536d;
+  border-radius: 8px;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #20506c;
+}
+
+button.primary {
+  background: #087eae;
+  border-color: #159dce;
+  flex: 1;
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+}
+
+.shortcuts button {
+  font-size: 12px;
+  padding: 9px;
+}
+
+#tasks {
+  padding: 14px;
+}
+
+.task {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.task b {
+  display: block;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.task small {
+  color: var(--muted);
+}
+
+.tag {
+  color: #6ee7b7;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 14px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  #messages {
+    height: 330px;
+  }
+}
 </style>
 </head>
-<body><main class="shell">
-<header class="top"><div class="brand"><div class="orb">◈</div><div><h1>BELLORE</h1><small>ADAPTIVE AUTONOMOUS INTELLIGENCE · 0.1</small></div></div><div class="status">● PROTÓTIPO LOCAL</div></header>
-<div class="grid"><section class="panel"><div class="panelhead"><h2>CONSOLE DE INTERAÇÃO</h2><button class="clear" id="clear">Limpar conversa</button></div><div class="chat"><div class="messages" id="messages" aria-live="polite"><div class="msg"><div class="who">BELLORE · SISTEMA</div><p>Olá! Sou o BELLORE. Posso transformar um objetivo em um plano demonstrativo nesta versão inicial.
 
-Experimente: “Organize uma pesquisa sobre energia solar” ou “Planeje a criação de um site”.</p></div></div><form class="composer" id="form"><input id="prompt" type="text" inputmode="text" autocomplete="off" autocapitalize="sentences" spellcheck="true" enterkeyhint="send" placeholder="Descreva o que você quer realizar…" aria-label="Comando para o BELLORE"><button type="submit">Enviar ↗</button></form></div></section>
-<aside class="side"><section class="panel"><div class="panelhead"><h2>VISÃO GERAL</h2></div><div class="metric"><strong id="count">0</strong><span>planos criados nesta sessão</span></div><div class="metric"><strong>LOCAL</strong><span>modo atual de funcionamento</span></div></section>
-<section class="panel"><div class="panelhead"><h2>QUADRO DE TAREFAS</h2><span class="muted" id="taskCount">0</span></div><div class="tasklist" id="tasks"><div class="empty">Ainda não há tarefas. Envie um objetivo para criar um plano.</div></div></section>
-<section class="panel"><div class="panelhead"><h2>ATALHOS DE TESTE</h2></div><div class="actions"><button data-prompt="Organize uma pesquisa sobre energia solar">Pesquisa</button><button data-prompt="Planeje a criação de um site pessoal">Criar um site</button><button data-prompt="Monte um plano para organizar meus arquivos">Organizar arquivos</button></div></section></aside></div>
-<div class="notice"><b>Limite desta versão:</b> o BELLORE 0.1 é um protótipo local. Ele cria planos de demonstração, mas ainda não consulta a internet, não acessa seus arquivos e não executa ações externas. Nenhuma integração ou IA real está conectada.</div>
-<div class="footer">BELLORE 0.1 · Protótipo experimental · Seus dados desta demonstração ficam apenas nesta página.</div>
+<body>
+
+<header>
+  <div class="logo">BELLORE</div>
+  <div class="status">● SISTEMA DISPONÍVEL</div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h1>Agente Adaptativo</h1>
+    <p>
+      Organize objetivos, desenvolva planos e acompanhe
+      suas tarefas em um único ambiente.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <small>Planos criados</small>
+      <strong id="count">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>Tarefas registradas</small>
+      <strong id="taskCount">0</strong>
+    </div>
+  </section>
+
+  <section class="layout">
+
+    <div class="panel">
+      <div class="panel-header">Central de comunicação</div>
+
+      <div id="messages">
+        <div class="msg">
+          <div class="who">BELLORE · SISTEMA</div>
+          <p>
+            Sistema iniciado. Envie um objetivo para
+            começar a construir seu planejamento.
+          </p>
+        </div>
+      </div>
+
+      <form id="form">
+        <textarea
+          id="prompt"
+          placeholder="Descreva o que você deseja realizar..."
+        ></textarea>
+
+        <div class="actions">
+          <button class="primary" type="submit">
+            Enviar objetivo
+          </button>
+
+          <button type="button" id="clear">
+            Limpar
+          </button>
+        </div>
+      </form>
+
+      <div class="shortcuts">
+        <button type="button" data-prompt="Criar um plano de estudos">
+          Estudos
+        </button>
+
+        <button type="button" data-prompt="Desenvolver um aplicativo">
+          Aplicativo
+        </button>
+
+        <button type="button" data-prompt="Organizar meus arquivos">
+          Organização
+        </button>
+
+        <button type="button" data-prompt="Planejar um novo projeto">
+          Projeto
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">Painel de tarefas</div>
+
+      <div id="tasks">
+        <p class="empty">
+          Nenhum planejamento registrado.
+          Seus novos planos aparecerão aqui.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
 </main>
-<script type="module">
-let belloreAI = null;
-async function getBelloreAI() {
-  if (belloreAI) return belloreAI;
-  const { pipeline } = await import(
-    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2'
-  );
-  addMessage(
-    'BELLORE · SISTEMA',
-    'Carregando o modelo de inteligência artificial...'
-  );
-  belloreAI = await pipeline(
-    'text-generation',
-    'onnx-community/Qwen2.5-0.5B-Instruct',
-    {
-      dtype: 'q4',
-      device: 'wasm',
-      progress_callback: (progress) => {
-        if (progress.status) {
-          addMessage(
-            'BELLORE · DOWNLOAD',
-            'Etapa: ' + progress.status
-          );
-        }
-      }
-    }
-  );
-  return belloreAI;
+
+<footer>
+  BELLORE · AGENTE ADAPTATIVO · VERSÃO DE DEMONSTRAÇÃO
+</footer>
+
+<script>
+const $ = selector => document.querySelector(selector);
+
+const messages = $('#messages');
+const tasks = $('#tasks');
+const promptInput = $('#prompt');
+
+let plans = 0;
+
+function addMessage(who, text, kind = '') {
+  const element = document.createElement('div');
+  element.className = 'msg ' + kind;
+
+  const label = document.createElement('div');
+  label.className = 'who';
+  label.textContent = who;
+
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+
+  element.append(label, paragraph);
+  messages.append(element);
+
+  messages.scrollTop = messages.scrollHeight;
 }
-const $=s=>document.querySelector(s);const messages=$('#messages'),tasks=$('#tasks');let plans=0;
-function addMessage(who,text,kind=''){const el=document.createElement('div');el.className='msg '+kind;const label=document.createElement('div');label.className='who';label.textContent=who;const p=document.createElement('p');p.textContent=text;el.append(label,p);messages.append(el);messages.scrollTop=messages.scrollHeight;}
-function makePlan(prompt){const p=prompt.toLowerCase();let title='Plano para: '+prompt;let steps;
-if(p.includes('pesquis')||p.includes('estudo'))steps=['Definir a pergunta central e o escopo da pesquisa.','Identificar fontes confiáveis e recentes.','Coletar informações e registrar as referências.','Comparar evidências e apontar divergências.','Preparar um relatório com conclusões e limitações.'];
-else if(p.includes('site')||p.includes('aplicativo'))steps=['Definir o público e o objetivo do produto.','Listar as funcionalidades essenciais da primeira versão.','Desenhar as telas e o fluxo de navegação.','Construir um protótipo e testar em celular e computador.','Revisar acessibilidade, segurança e publicar quando estiver pronto.'];
-else if(p.includes('arquivo')||p.includes('organ'))steps=['Definir quais arquivos e pastas entram no escopo.','Criar uma estrutura de categorias.','Identificar duplicatas e arquivos sem categoria.','Apresentar uma proposta de organização para aprovação.','Aplicar as alterações somente após autorização.'];
-else steps=['Esclarecer o resultado esperado e os critérios de sucesso.','Dividir o objetivo em tarefas menores.','Identificar informações e ferramentas necessárias.','Executar cada etapa, verificando os resultados.','Apresentar o resultado e os próximos passos.'];
-return {title,steps};}
-function createTask(plan){tasks.querySelector('.empty')?.remove();const card=document.createElement('div');card.className='task';const tag=document.createElement('span');tag.className='tag';tag.textContent='PLANEJADO';const b=document.createElement('b');b.textContent=plan.title;const small=document.createElement('small');small.textContent=plan.steps.length+' etapas · demonstração';card.append(tag,b,small);tasks.prepend(card);$('#taskCount').textContent=tasks.children.length;}
-async function handle(prompt) {
+
+function makePlan(prompt) {
+  const p = prompt.toLowerCase();
+
+  let steps;
+
+  if (p.includes('pesquis') || p.includes('estudo')) {
+    steps = [
+      'Definir o objetivo central.',
+      'Identificar fontes confiáveis.',
+      'Coletar e organizar informações.',
+      'Comparar os dados encontrados.',
+      'Preparar uma conclusão.'
+    ];
+  } else if (p.includes('site') || p.includes('aplicativo')) {
+    steps = [
+      'Definir o objetivo do projeto.',
+      'Listar as funcionalidades.',
+      'Organizar as telas.',
+      'Construir e testar o protótipo.',
+      'Revisar o resultado.'
+    ];
+  } else if (p.includes('arquivo') || p.includes('organ')) {
+    steps = [
+      'Identificar os arquivos.',
+      'Criar categorias.',
+      'Localizar duplicatas.',
+      'Organizar os arquivos.',
+      'Revisar a organização.'
+    ];
+  } else {
+    steps = [
+      'Definir o resultado esperado.',
+      'Dividir o objetivo em etapas.',
+      'Identificar os recursos necessários.',
+      'Executar cada etapa.',
+      'Avaliar o resultado.'
+    ];
+  }
+
+  return {
+    title: 'Plano para: ' + prompt,
+    steps
+  };
+}
+
+function createTask(plan) {
+  tasks.querySelector('.empty')?.remove();
+
+  const card = document.createElement('div');
+  card.className = 'task';
+
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = 'PLANEJADO';
+
+  const title = document.createElement('b');
+  title.textContent = plan.title;
+
+  const description = document.createElement('small');
+  description.textContent = plan.steps.length + ' etapas · demonstração';
+
+  card.append(tag, title, description);
+  tasks.prepend(card);
+
+  $('#taskCount').textContent = tasks.children.length;
+}
+
+function handle(prompt) {
   const clean = prompt.trim();
+
   if (!clean) return;
 
   addMessage('VOCÊ', clean, 'user');
 
-  try {
-    addMessage('BELLORE · SISTEMA', 'Preparando a inteligência artificial...');
+  const plan = makePlan(clean);
 
-    const ai = await getBelloreAI();
+  const response =
+    plan.title + '\n\n' +
+    plan.steps.map((step, index) =>
+      (index + 1) + '. ' + step
+    ).join('\n') +
+    '\n\nPlanejamento demonstrativo criado pelo BELLORE.';
 
-    const output = await ai([
-      {
-        role: 'system',
-        content: 'Você é BELLORE, um agente de IA útil, claro e organizado. Responda em português brasileiro.'
-      },
-      {
-        role: 'user',
-        content: clean
-      }
-    ], {
-      max_new_tokens: 180,
-      temperature: 0.7
-    });
+  addMessage('BELLORE · SISTEMA', response);
 
-    const generated = output[0].generated_text;
-    const answer = Array.isArray(generated)
-      ? generated[generated.length - 1].content
-      : generated;
+  createTask(plan);
 
-    addMessage('BELLORE · QWEN', answer);
-
-  } catch (error) {
-    addMessage(
-      'BELLORE · ERRO',
-      'Não consegui iniciar o modelo. Verifique sua conexão e tente novamente. ' + error.message
-    );
-  }
+  plans++;
+  $('#count').textContent = plans;
 }
-const promptInput=$('#prompt');
-// Preserva rascunhos no próprio navegador e evita perder texto ao recarregar a página.
-try{promptInput.value=localStorage.getItem('bellore_draft')||'';}catch(e){}
-promptInput.addEventListener('input',()=>{try{localStorage.setItem('bellore_draft',promptInput.value);}catch(e){}});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const draft=promptInput.value; if(!draft.trim())return; handle(draft); promptInput.value=''; try{localStorage.removeItem('bellore_draft');}catch(e){} promptInput.focus();});document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>handle(b.dataset.prompt)));$('#clear').addEventListener('click',()=>{messages.innerHTML='';addMessage('BELLORE · SISTEMA','Conversa limpa. Envie um novo objetivo para começar.');});
-</script></body></html>
+
+try {
+  promptInput.value =
+    localStorage.getItem('bellore_draft') || '';
+} catch (error) {}
+
+promptInput.addEventListener('input', () => {
+  try {
+    localStorage.setItem(
+      'bellore_draft',
+      promptInput.value
+    );
+  } catch (error) {}
+});
+
+$('#form').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const draft = promptInput.value;
+
+  if (!draft.trim()) return;
+
+  handle(draft);
+
+  promptInput.value = '';
+
+  try {
+    localStorage.removeItem('bellore_draft');
+  } catch (error) {}
+});
+
+document.querySelectorAll('[data-prompt]').forEach(button => {
+  button.addEventListener('click', () => {
+    handle(button.dataset.prompt);
+  });
+});
+
+$('#clear').addEventListener('click', () => {
+  messages.innerHTML = '';
+
+  addMessage(
+    'BELLORE · SISTEMA',
+    'Conversa limpa. Envie um novo objetivo para começar.'
+  );
+});
+</script>
+
+</body>
+</html>
