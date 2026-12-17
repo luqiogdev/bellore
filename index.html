@@ -18,7 +18,26 @@ Experimente: “Organize uma pesquisa sobre energia solar” ou “Planeje a cri
 <div class="notice"><b>Limite desta versão:</b> o BELLORE 0.1 é um protótipo local. Ele cria planos de demonstração, mas ainda não consulta a internet, não acessa seus arquivos e não executa ações externas. Nenhuma integração ou IA real está conectada.</div>
 <div class="footer">BELLORE 0.1 · Protótipo experimental · Seus dados desta demonstração ficam apenas nesta página.</div>
 </main>
-<script>
+<script type="module">
+  import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+  let belloreAI = null;
+
+async function getBelloreAI() {
+  if (belloreAI) return belloreAI;
+
+  addMessage(
+    'BELLORE · SISTEMA',
+    'Carregando o modelo de inteligência artificial...'
+  );
+
+  belloreAI = await pipeline(
+    'text-generation',
+    'onnx-community/Qwen2.5-0.5B-Instruct',
+    { dtype: 'q4' }
+  );
+
+  return belloreAI;
+}
 const $=s=>document.querySelector(s);const messages=$('#messages'),tasks=$('#tasks');let plans=0;
 function addMessage(who,text,kind=''){const el=document.createElement('div');el.className='msg '+kind;const label=document.createElement('div');label.className='who';label.textContent=who;const p=document.createElement('p');p.textContent=text;el.append(label,p);messages.append(el);messages.scrollTop=messages.scrollHeight;}
 function makePlan(prompt){const p=prompt.toLowerCase();let title='Plano para: '+prompt;let steps;
@@ -28,7 +47,45 @@ else if(p.includes('arquivo')||p.includes('organ'))steps=['Definir quais arquivo
 else steps=['Esclarecer o resultado esperado e os critérios de sucesso.','Dividir o objetivo em tarefas menores.','Identificar informações e ferramentas necessárias.','Executar cada etapa, verificando os resultados.','Apresentar o resultado e os próximos passos.'];
 return {title,steps};}
 function createTask(plan){tasks.querySelector('.empty')?.remove();const card=document.createElement('div');card.className='task';const tag=document.createElement('span');tag.className='tag';tag.textContent='PLANEJADO';const b=document.createElement('b');b.textContent=plan.title;const small=document.createElement('small');small.textContent=plan.steps.length+' etapas · demonstração';card.append(tag,b,small);tasks.prepend(card);$('#taskCount').textContent=tasks.children.length;}
-function handle(prompt){const clean=prompt.trim();if(!clean)return;addMessage('VOCÊ',clean,'user');const plan=makePlan(clean);plans++;$('#count').textContent=plans;createTask(plan);addMessage('BELLORE · PLANEJAMENTO',plan.title+'\n\n'+plan.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nEste é um plano sugerido, não uma execução. Nesta versão ainda não tenho acesso a ferramentas externas.');}
+async function handle(prompt) {
+  const clean = prompt.trim();
+  if (!clean) return;
+
+  addMessage('VOCÊ', clean, 'user');
+
+  try {
+    addMessage('BELLORE · SISTEMA', 'Preparando a inteligência artificial...');
+
+    const ai = await getBelloreAI();
+
+    const output = await ai([
+      {
+        role: 'system',
+        content: 'Você é BELLORE, um agente de IA útil, claro e organizado. Responda em português brasileiro.'
+      },
+      {
+        role: 'user',
+        content: clean
+      }
+    ], {
+      max_new_tokens: 180,
+      temperature: 0.7
+    });
+
+    const generated = output[0].generated_text;
+    const answer = Array.isArray(generated)
+      ? generated[generated.length - 1].content
+      : generated;
+
+    addMessage('BELLORE · QWEN', answer);
+
+  } catch (error) {
+    addMessage(
+      'BELLORE · ERRO',
+      'Não consegui iniciar o modelo. Verifique sua conexão e tente novamente. ' + error.message
+    );
+  }
+}
 const promptInput=$('#prompt');
 // Preserva rascunhos no próprio navegador e evita perder texto ao recarregar a página.
 try{promptInput.value=localStorage.getItem('bellore_draft')||'';}catch(e){}
