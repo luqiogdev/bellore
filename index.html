@@ -19,7 +19,9 @@ Experimente: “Organize uma pesquisa sobre energia solar” ou “Planeje a cri
 <div class="footer">BELLORE 0.1 · Protótipo experimental · Seus dados desta demonstração ficam apenas nesta página.</div>
 </main>
 <script type="module">
-  import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+  import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+  env.backends.onnx.wasm.wasmPaths =
+  'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0-dev.20241205-d27fecd3d3/dist/';
   let belloreAI = null;
 
 async function getBelloreAI() {
