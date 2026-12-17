@@ -19,13 +19,15 @@ Experimente: “Organize uma pesquisa sobre energia solar” ou “Planeje a cri
 <div class="footer">BELLORE 0.1 · Protótipo experimental · Seus dados desta demonstração ficam apenas nesta página.</div>
 </main>
 <script type="module">
-  import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
-  env.backends.onnx.wasm.wasmPaths =
-  'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0-dev.20241205-d27fecd3d3/dist/';
-  let belloreAI = null;
+
+let belloreAI = null;
 
 async function getBelloreAI() {
   if (belloreAI) return belloreAI;
+
+  const { pipeline } = await import(
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2'
+  );
 
   addMessage(
     'BELLORE · SISTEMA',
@@ -35,19 +37,20 @@ async function getBelloreAI() {
   belloreAI = await pipeline(
     'text-generation',
     'onnx-community/Qwen2.5-0.5B-Instruct',
-{
-  dtype: 'q4',
-  device: 'wasm',
-  progress_callback: (progress) => {
-    if (progress.status) {
-      addMessage(
-        'BELLORE · DOWNLOAD',
-        'Etapa: ' + progress.status
-      );
+    {
+      dtype: 'q4',
+      device: 'wasm',
+      progress_callback: (progress) => {
+        if (progress.status) {
+          addMessage(
+            'BELLORE · DOWNLOAD',
+            'Etapa: ' + progress.status
+          );
+        }
+      }
     }
-  }
-}
-);
+  );
+
   return belloreAI;
 }
 const $=s=>document.querySelector(s);const messages=$('#messages'),tasks=$('#tasks');let plans=0;
