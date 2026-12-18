@@ -142,13 +142,21 @@ async function api(path, body = {}, authenticated = true) {
     body:JSON.stringify(body)
   });
 
-  const data = await response.json();
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("O servidor retornou uma resposta inválida.");
+  }
 
   if (!response.ok) {
     if (response.status === 401 && authenticated) {
       logout(false);
     }
-    throw new Error(data.error || data.details || "Erro na comunicação.");
+
+    // ALTERAÇÃO: prioriza o erro técnico enviado pelo Worker.
+    throw new Error(data.details || data.error || "Erro na comunicação.");
   }
 
   return data;
@@ -199,6 +207,7 @@ function logout(clearToken = true) {
 
 $("switchAuth").addEventListener("click", () => {
   registerMode = !registerMode;
+
   $("authTitle").textContent = registerMode
     ? "Criar sua conta"
     : "Entrar na sua conta";
