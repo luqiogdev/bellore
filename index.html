@@ -362,14 +362,20 @@ footer {
   BELLORE · AGENTE ADAPTATIVO · VERSÃO DE DEMONSTRAÇÃO
 </footer>
 
+
 <script>
 const $ = selector => document.querySelector(selector);
 
 const messages = $('#messages');
 const tasks = $('#tasks');
 const promptInput = $('#prompt');
+const form = $('#form');
+
+const API_URL =
+  'https://still-wave-0498.meliodashypesquad.workers.dev';
 
 let plans = 0;
+let busy = false;
 
 function addMessage(who, text, kind = '') {
   const element = document.createElement('div');
@@ -384,52 +390,21 @@ function addMessage(who, text, kind = '') {
 
   element.append(label, paragraph);
   messages.append(element);
-
   messages.scrollTop = messages.scrollHeight;
+
+  return element;
 }
 
 function makePlan(prompt) {
-  const p = prompt.toLowerCase();
-
-  let steps;
-
-  if (p.includes('pesquis') || p.includes('estudo')) {
-    steps = [
-      'Definir o objetivo central.',
-      'Identificar fontes confiáveis.',
-      'Coletar e organizar informações.',
-      'Comparar os dados encontrados.',
-      'Preparar uma conclusão.'
-    ];
-  } else if (p.includes('site') || p.includes('aplicativo')) {
-    steps = [
-      'Definir o objetivo do projeto.',
-      'Listar as funcionalidades.',
-      'Organizar as telas.',
-      'Construir e testar o protótipo.',
-      'Revisar o resultado.'
-    ];
-  } else if (p.includes('arquivo') || p.includes('organ')) {
-    steps = [
-      'Identificar os arquivos.',
-      'Criar categorias.',
-      'Localizar duplicatas.',
-      'Organizar os arquivos.',
-      'Revisar a organização.'
-    ];
-  } else {
-    steps = [
+  return {
+    title: 'Plano para: ' + prompt,
+    steps: [
       'Definir o resultado esperado.',
       'Dividir o objetivo em etapas.',
       'Identificar os recursos necessários.',
       'Executar cada etapa.',
       'Avaliar o resultado.'
-    ];
-  }
-
-  return {
-    title: 'Plano para: ' + prompt,
-    steps
+    ]
   };
 }
 
@@ -447,7 +422,7 @@ function createTask(plan) {
   title.textContent = plan.title;
 
   const description = document.createElement('small');
-  description.textContent = plan.steps.length + ' etapas · demonstração';
+  description.textContent = 'Planejamento criado pela BELLORE';
 
   card.append(tag, title, description);
   tasks.prepend(card);
@@ -455,28 +430,66 @@ function createTask(plan) {
   $('#taskCount').textContent = tasks.children.length;
 }
 
-function handle(prompt) {
+async function handle(prompt) {
   const clean = prompt.trim();
 
-  if (!clean) return;
+  if (!clean || busy) return;
+
+  busy = true;
+
+  const submitButton = form.querySelector('[type="submit"]');
+  submitButton.disabled = true;
 
   addMessage('VOCÊ', clean, 'user');
 
-  const plan = makePlan(clean);
+  const loading = addMessage(
+    'BELLORE · SISTEMA',
+    'Conectando à inteligência artificial...'
+  );
 
-  const response =
-    plan.title + '\n\n' +
-    plan.steps.map((step, index) =>
-      (index + 1) + '. ' + step
-    ).join('\n') +
-    '\n\nPlanejamento demonstrativo criado pelo BELLORE.';
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: clean
+      })
+    });
 
-  addMessage('BELLORE · SISTEMA', response);
+    const data = await response.json();
 
-  createTask(plan);
+    if (!response.ok) {
+      throw new Error(data.details || data.error || 'Erro na conexão.');
+    }
 
-  plans++;
-  $('#count').textContent = plans;
+    if (!data.reply) {
+      throw new Error('A IA não retornou uma resposta.');
+    }
+
+    loading.remove();
+
+    addMessage('BELLORE · GROQ', data.reply);
+
+    const plan = makePlan(clean);
+    createTask(plan);
+
+    plans++;
+    $('#count').textContent = plans;
+
+  } catch (error) {
+    loading.remove();
+
+    addMessage(
+      'BELLORE · ERRO',
+      'Não consegui conectar à IA: ' + error.message
+    );
+
+  } finally {
+    busy = false;
+    submitButton.disabled = false;
+  }
 }
 
 try {
@@ -486,27 +499,24 @@ try {
 
 promptInput.addEventListener('input', () => {
   try {
-    localStorage.setItem(
-      'bellore_draft',
-      promptInput.value
-    );
+    localStorage.setItem('bellore_draft', promptInput.value);
   } catch (error) {}
 });
 
-$('#form').addEventListener('submit', event => {
+form.addEventListener('submit', event => {
   event.preventDefault();
 
   const draft = promptInput.value;
 
-  if (!draft.trim()) return;
-
-  handle(draft);
+  if (!draft.trim() || busy) return;
 
   promptInput.value = '';
 
   try {
     localStorage.removeItem('bellore_draft');
   } catch (error) {}
+
+  handle(draft);
 });
 
 document.querySelectorAll('[data-prompt]').forEach(button => {
@@ -524,6 +534,7 @@ $('#clear').addEventListener('click', () => {
   );
 });
 </script>
+
 
 </body>
 </html>
