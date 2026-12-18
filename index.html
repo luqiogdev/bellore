@@ -3,538 +3,348 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d13">
 <title>BELLORE — Agente Adaptativo</title>
-
 <style>
-:root {
-  --bg: #080d13;
-  --panel: #101923;
-  --panel2: #0c141d;
-  --line: #203140;
-  --text: #e8f0f7;
-  --muted: #8b9baa;
-  --accent: #55c8ff;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  padding: 20px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  letter-spacing: 4px;
-}
-
-.status {
-  color: #6ee7b7;
-  font-size: 12px;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 22px;
-}
-
-.welcome {
-  margin-bottom: 22px;
-}
-
-.welcome h1 {
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.welcome p {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.stat small {
-  color: var(--muted);
-}
-
-.stat strong {
-  display: block;
-  font-size: 24px;
-  margin-top: 8px;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 16px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  min-width: 0;
-}
-
-.panel-header {
-  padding: 16px;
-  border-bottom: 1px solid var(--line);
-  font-weight: bold;
-}
-
-#messages {
-  height: 360px;
-  overflow-y: auto;
-  padding: 16px;
-}
-
-.msg {
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
-  margin-bottom: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.msg.user {
-  border-color: #286184;
-}
-
-.who {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.msg p {
-  margin: 0;
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-form {
-  padding: 14px;
-  border-top: 1px solid var(--line);
-}
-
-textarea {
-  width: 100%;
-  min-height: 85px;
-  resize: vertical;
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 12px;
-  outline: none;
-  font: inherit;
-}
-
-textarea:focus {
-  border-color: var(--accent);
-}
-
-.actions {
-  display: flex;
-  gap: 9px;
-  margin-top: 10px;
-}
-
-button {
-  background: #17364a;
-  color: white;
-  border: 1px solid #28536d;
-  border-radius: 8px;
-  padding: 11px 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #20506c;
-}
-
-button.primary {
-  background: #087eae;
-  border-color: #159dce;
-  flex: 1;
-}
-
-.shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px;
-}
-
-.shortcuts button {
-  font-size: 12px;
-  padding: 9px;
-}
-
-#tasks {
-  padding: 14px;
-}
-
-.task {
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 13px;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-}
-
-.task b {
-  display: block;
-  margin: 8px 0;
-  font-size: 14px;
-}
-
-.task small {
-  color: var(--muted);
-}
-
-.tag {
-  color: #6ee7b7;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.empty {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  padding: 25px;
-}
-
-@media (max-width: 700px) {
-  main {
-    padding: 14px;
-  }
-
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  #messages {
-    height: 330px;
-  }
-}
+:root{--bg:#080d13;--panel:#101923;--panel2:#0c141d;--line:#203140;--text:#e8f0f7;--muted:#8b9baa;--accent:#55c8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:4px}
+.status{color:#6ee7b7;font-size:11px}
+main{max-width:900px;margin:auto;padding:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.panel-header{padding:16px;border-bottom:1px solid var(--line);font-weight:bold}
+input,textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:13px;font:inherit;outline:none;margin:6px 0}
+input:focus,textarea:focus{border-color:var(--accent)}
+button{background:#17364a;color:white;border:1px solid #28536d;border-radius:8px;padding:12px 15px;cursor:pointer}
+button.primary{background:#087eae;border-color:#159dce}
+button:disabled{opacity:.5}
+.auth{max-width:430px;margin:55px auto}
+.auth-content{padding:18px}
+.auth h2{margin-top:0}
+.auth p,.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.auth button{width:100%;margin-top:9px}
+.switch{background:transparent;border:0;color:var(--accent);width:auto!important}
+#app{display:none}
+.welcome{margin-bottom:20px}
+.welcome h1{font-size:25px;margin-bottom:8px}
+#messages{height:380px;overflow-y:auto;padding:15px}
+.msg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{border-color:#286184}
+.who{color:var(--accent);font-size:11px;font-weight:bold;margin-bottom:8px}
+.msg p{margin:0;line-height:1.55;font-size:14px}
+form.chat{padding:14px;border-top:1px solid var(--line)}
+textarea{min-height:85px;resize:vertical}
+.actions{display:flex;gap:9px;margin-top:8px}
+.actions .primary{flex:1}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap;padding:14px}
+.shortcuts button{font-size:12px}
+#account{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">BELLORE</div>
-  <div class="status">● SISTEMA DISPONÍVEL</div>
+  <div class="status">● SISTEMA</div>
 </header>
 
 <main>
 
-  <section class="welcome">
+<section id="auth" class="auth">
+  <div class="panel">
+    <div class="panel-header">Acesso ao BELLORE</div>
+    <div class="auth-content">
+      <h2 id="authTitle">Entrar na sua conta</h2>
+      <p id="authDescription">Acesse suas conversas e sua memória.</p>
+
+      <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email">
+      <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password">
+
+      <button id="authButton" class="primary">Entrar</button>
+      <button id="switchAuth" class="switch">Criar uma conta</button>
+      <p id="authError" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="welcome">
     <h1>Agente Adaptativo</h1>
-    <p>
-      Organize objetivos, desenvolva planos e acompanhe
-      suas tarefas em um único ambiente.
-    </p>
-  </section>
+    <p class="muted">Sua inteligência artificial pessoal, conectada à nuvem.</p>
+    <div id="account"></div>
+    <button id="logout" style="margin-top:10px">Sair da conta</button>
+  </div>
 
-  <section class="stats">
-    <div class="stat">
-      <small>Planos criados</small>
-      <strong id="count">0</strong>
-    </div>
-
-    <div class="stat">
-      <small>Tarefas registradas</small>
-      <strong id="taskCount">0</strong>
-    </div>
-  </section>
-
-  <section class="layout">
-
-    <div class="panel">
-      <div class="panel-header">Central de comunicação</div>
-
-      <div id="messages">
-        <div class="msg">
-          <div class="who">BELLORE · SISTEMA</div>
-          <p>
-            Sistema iniciado. Envie um objetivo para
-            começar a construir seu planejamento.
-          </p>
-        </div>
-      </div>
-
-      <form id="form">
-        <textarea
-          id="prompt"
-          placeholder="Descreva o que você deseja realizar..."
-        ></textarea>
-
-        <div class="actions">
-          <button class="primary" type="submit">
-            Enviar objetivo
-          </button>
-
-          <button type="button" id="clear">
-            Limpar
-          </button>
-        </div>
-      </form>
-
-      <div class="shortcuts">
-        <button type="button" data-prompt="Criar um plano de estudos">
-          Estudos
-        </button>
-
-        <button type="button" data-prompt="Desenvolver um aplicativo">
-          Aplicativo
-        </button>
-
-        <button type="button" data-prompt="Organizar meus arquivos">
-          Organização
-        </button>
-
-        <button type="button" data-prompt="Planejar um novo projeto">
-          Projeto
-        </button>
+  <div class="panel">
+    <div class="panel-header">Central de comunicação</div>
+    <div id="messages">
+      <div class="msg">
+        <div class="who">BELLORE · SISTEMA</div>
+        <p>Olá! Sua sessão está conectada. Envie uma mensagem para começar.</p>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="panel-header">Painel de tarefas</div>
-
-      <div id="tasks">
-        <p class="empty">
-          Nenhum planejamento registrado.
-          Seus novos planos aparecerão aqui.
-        </p>
+    <form class="chat" id="chatForm">
+      <textarea id="prompt" placeholder="Descreva o que deseja realizar..." required></textarea>
+      <div class="actions">
+        <button class="primary" id="sendButton" type="submit">Enviar</button>
+        <button type="button" id="clear">Limpar</button>
       </div>
-    </div>
+    </form>
 
-  </section>
+    <div class="shortcuts">
+      <button data-prompt="Criar um plano de estudos">Estudos</button>
+      <button data-prompt="Desenvolver um aplicativo">Aplicativo</button>
+      <button data-prompt="Organizar meus arquivos">Organização</button>
+      <button data-prompt="Planejar um novo projeto">Projeto</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">Memória BELLORE</div>
+    <div style="padding:14px">
+      <p class="muted">Registre informações que a IA poderá utilizar como contexto nas próximas conversas.</p>
+      <textarea id="memoryInput" placeholder="Ex.: Estou desenvolvendo um projeto chamado BELLORE."></textarea>
+      <button id="saveMemory" class="primary">Salvar memória</button>
+      <p id="memoryStatus" class="muted"></p>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer>
-  BELLORE · AGENTE ADAPTATIVO · VERSÃO DE DEMONSTRAÇÃO
-</footer>
-
+<footer>BELLORE · AGENTE ADAPTATIVO</footer>
 
 <script>
-const $ = selector => document.querySelector(selector);
+const API = "https://still-wave-0498.meliodashypesquad.workers.dev";
 
-const messages = $('#messages');
-const tasks = $('#tasks');
-const promptInput = $('#prompt');
-const form = $('#form');
+const $ = id => document.getElementById(id);
 
-const API_URL =
-  'https://still-wave-0498.meliodashypesquad.workers.dev';
-
-let plans = 0;
+let token = localStorage.getItem("bellore_token") || "";
+let conversationId = localStorage.getItem("bellore_conversation") || "";
+let registerMode = false;
 let busy = false;
 
-function addMessage(who, text, kind = '') {
-  const element = document.createElement('div');
-  element.className = 'msg ' + kind;
+async function api(path, body = {}, authenticated = true) {
+  const headers = {"Content-Type":"application/json"};
 
-  const label = document.createElement('div');
-  label.className = 'who';
+  if (authenticated && token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API + path, {
+    method:"POST",
+    headers,
+    body:JSON.stringify(body)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    if (response.status === 401 && authenticated) {
+      logout(false);
+    }
+    throw new Error(data.error || data.details || "Erro na comunicação.");
+  }
+
+  return data;
+}
+
+function showMessage(who, content, kind = "") {
+  const box = document.createElement("div");
+  box.className = "msg " + kind;
+
+  const label = document.createElement("div");
+  label.className = "who";
   label.textContent = who;
 
-  const paragraph = document.createElement('p');
-  paragraph.textContent = text;
+  const text = document.createElement("p");
+  text.textContent = content;
 
-  element.append(label, paragraph);
-  messages.append(element);
-  messages.scrollTop = messages.scrollHeight;
-
-  return element;
+  box.append(label,text);
+  $("messages").append(box);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  return box;
 }
 
-function makePlan(prompt) {
-  return {
-    title: 'Plano para: ' + prompt,
-    steps: [
-      'Definir o resultado esperado.',
-      'Dividir o objetivo em etapas.',
-      'Identificar os recursos necessários.',
-      'Executar cada etapa.',
-      'Avaliar o resultado.'
-    ]
-  };
+function showApp(email) {
+  $("auth").style.display = "none";
+  $("app").style.display = "block";
+  $("account").textContent = "Conectado: " + email;
 }
 
-function createTask(plan) {
-  tasks.querySelector('.empty')?.remove();
-
-  const card = document.createElement('div');
-  card.className = 'task';
-
-  const tag = document.createElement('span');
-  tag.className = 'tag';
-  tag.textContent = 'PLANEJADO';
-
-  const title = document.createElement('b');
-  title.textContent = plan.title;
-
-  const description = document.createElement('small');
-  description.textContent = 'Planejamento criado pela BELLORE';
-
-  card.append(tag, title, description);
-  tasks.prepend(card);
-
-  $('#taskCount').textContent = tasks.children.length;
+function showAuth() {
+  $("auth").style.display = "block";
+  $("app").style.display = "none";
 }
 
-async function handle(prompt) {
-  const clean = prompt.trim();
+function logout(clearToken = true) {
+  if (clearToken) {
+    const oldToken = token;
+    if (oldToken) {
+      api("/auth/logout", {}, true).catch(() => {});
+    }
+  }
 
-  if (!clean || busy) return;
+  token = "";
+  conversationId = "";
+  localStorage.removeItem("bellore_token");
+  localStorage.removeItem("bellore_conversation");
+  showAuth();
+}
+
+$("switchAuth").addEventListener("click", () => {
+  registerMode = !registerMode;
+  $("authTitle").textContent = registerMode
+    ? "Criar sua conta"
+    : "Entrar na sua conta";
+
+  $("authButton").textContent = registerMode
+    ? "Cadastrar"
+    : "Entrar";
+
+  $("switchAuth").textContent = registerMode
+    ? "Já tenho uma conta"
+    : "Criar uma conta";
+
+  $("password").autocomplete = registerMode
+    ? "new-password"
+    : "current-password";
+
+  $("authError").textContent = "";
+});
+
+$("authButton").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  $("authError").textContent = "";
+
+  if (!email || !password) {
+    $("authError").textContent = "Preencha e-mail e senha.";
+    return;
+  }
+
+  $("authButton").disabled = true;
+
+  try {
+    const route = registerMode
+      ? "/auth/register"
+      : "/auth/login";
+
+    const data = await api(route, {email,password}, false);
+
+    token = data.token;
+    localStorage.setItem("bellore_token", token);
+
+    conversationId = "";
+    localStorage.removeItem("bellore_conversation");
+
+    $("messages").innerHTML = "";
+    showMessage("BELLORE · SISTEMA","Conta conectada com sucesso.");
+
+    showApp(data.user.email);
+
+  } catch(error) {
+    $("authError").textContent = error.message;
+  } finally {
+    $("authButton").disabled = false;
+  }
+});
+
+$("chatForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const message = $("prompt").value.trim();
+  if (!message || busy) return;
 
   busy = true;
+  $("sendButton").disabled = true;
 
-  const submitButton = form.querySelector('[type="submit"]');
-  submitButton.disabled = true;
+  $("prompt").value = "";
+  showMessage("VOCÊ",message,"user");
 
-  addMessage('VOCÊ', clean, 'user');
-
-  const loading = addMessage(
-    'BELLORE · SISTEMA',
-    'Conectando à inteligência artificial...'
+  const loading = showMessage(
+    "BELLORE · SISTEMA",
+    "Processando sua mensagem..."
   );
 
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        message: clean
-      })
+    const data = await api("/chat", {
+      message,
+      conversationId
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.details || data.error || 'Erro na conexão.');
-    }
-
-    if (!data.reply) {
-      throw new Error('A IA não retornou uma resposta.');
-    }
-
     loading.remove();
 
-    addMessage('BELLORE · GROQ', data.reply);
+    conversationId = data.conversationId;
+    localStorage.setItem("bellore_conversation",conversationId);
 
-    const plan = makePlan(clean);
-    createTask(plan);
+    showMessage("BELLORE · GROQ",data.reply);
 
-    plans++;
-    $('#count').textContent = plans;
-
-  } catch (error) {
+  } catch(error) {
     loading.remove();
-
-    addMessage(
-      'BELLORE · ERRO',
-      'Não consegui conectar à IA: ' + error.message
-    );
-
+    showMessage("BELLORE · ERRO",error.message);
   } finally {
     busy = false;
-    submitButton.disabled = false;
+    $("sendButton").disabled = false;
   }
-}
-
-try {
-  promptInput.value =
-    localStorage.getItem('bellore_draft') || '';
-} catch (error) {}
-
-promptInput.addEventListener('input', () => {
-  try {
-    localStorage.setItem('bellore_draft', promptInput.value);
-  } catch (error) {}
 });
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
+$("saveMemory").addEventListener("click", async () => {
+  const content = $("memoryInput").value.trim();
 
-  const draft = promptInput.value;
+  if (!content) {
+    $("memoryStatus").textContent = "Digite uma memória primeiro.";
+    return;
+  }
 
-  if (!draft.trim() || busy) return;
-
-  promptInput.value = '';
+  $("saveMemory").disabled = true;
 
   try {
-    localStorage.removeItem('bellore_draft');
-  } catch (error) {}
-
-  handle(draft);
+    await api("/memory",{content});
+    $("memoryInput").value = "";
+    $("memoryStatus").textContent = "Memória salva na nuvem!";
+  } catch(error) {
+    $("memoryStatus").textContent = error.message;
+  } finally {
+    $("saveMemory").disabled = false;
+  }
 });
 
-document.querySelectorAll('[data-prompt]').forEach(button => {
-  button.addEventListener('click', () => {
-    handle(button.dataset.prompt);
+$("logout").addEventListener("click", () => logout());
+
+$("clear").addEventListener("click", () => {
+  $("messages").innerHTML = "";
+  showMessage("BELLORE · SISTEMA","Área visual limpa. A conversa continua salva na nuvem.");
+});
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    $("prompt").value = button.dataset.prompt;
+    $("prompt").focus();
   });
 });
 
-$('#clear').addEventListener('click', () => {
-  messages.innerHTML = '';
+async function initialize() {
+  if (!token) {
+    showAuth();
+    return;
+  }
 
-  addMessage(
-    'BELLORE · SISTEMA',
-    'Conversa limpa. Envie um novo objetivo para começar.'
-  );
-});
+  try {
+    const data = await api("/auth/me",{});
+    showApp(data.user.email);
+  } catch(error) {
+    logout(false);
+  }
+}
+
+initialize();
 </script>
-
-
 </body>
 </html>
